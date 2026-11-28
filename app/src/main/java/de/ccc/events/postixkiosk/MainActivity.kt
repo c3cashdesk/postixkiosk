@@ -61,6 +61,8 @@ fun SimpleWebView(initialUrl: String, modifier: Modifier = Modifier) {
             WebView(context).apply {
                 webViewClient = WebViewClient()
                 settings.javaScriptEnabled = true
+                settings.useWideViewPort = true
+                settings.loadWithOverviewMode = true
                 loadUrl(initialUrl)
             }
         }
