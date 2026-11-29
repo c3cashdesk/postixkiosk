@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
             PostixKioskTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     RefreshableWebView(
-                        initialUrl = "http://192.168.1.100:8000/",
+                        initialUrl = BuildConfig.POSTIX_URL,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -20,16 +22,29 @@ android {
     }
 
     buildTypes {
+        var postix_url = "http://172.23.23.1/"
         release {
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                buildConfigField("String", "POSTIX_URL", postix_url)
             }
         }
         debug {
             isDebuggable = true
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            try {
+                var properties = Properties()
+                properties.load(project.rootProject.file("local.properties").inputStream())
+                postix_url = if (properties.getProperty("postix.url") == null) {
+                    "\"" + postix_url + "\""
+                } else {
+                    "\"" + properties.getProperty("postix.url") + "\""
+                }
+            } catch (e: Exception) {
+            }
+            buildConfigField("String", "POSTIX_URL", postix_url)
         }
     }
     compileOptions {
@@ -38,6 +53,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
