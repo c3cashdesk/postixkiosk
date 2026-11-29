@@ -6,6 +6,7 @@ import android.widget.Toast
 import androidx.annotation.RequiresPermission
 import de.ccc.events.postixkiosk.print.printer.PrintException
 import de.ccc.events.postixkiosk.print.printer.iMinBluetoothPrinter
+import de.ccc.events.postixkiosk.utils.lockManager
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.IOException
@@ -21,17 +22,19 @@ class TcpClientHandler(private val dataInputStream: DataInputStream, private val
     override fun run() {
         while (true) {
             try {
-                if (dataInputStream.available() > 0){
-                    val data = dataInputStream.readBytes()
-                    Log.i(TAG, "Received: ${data.toHexString()}")
-                    try {
-                        iMinBluetoothPrinter().print(data)
-                    } catch (e: PrintException) {
-                        // Fixme
-                        // We should probably toast the exception or something?
-                        Log.e(TAG, e.message)
+                lockManager.withLock("$TAG") {
+                    if (dataInputStream.available() > 0){
+                        val data = dataInputStream.readBytes()
+                        Log.i(TAG, "Received: ${data.toHexString()}")
+                        try {
+                            iMinBluetoothPrinter().print(data)
+                        } catch (e: PrintException) {
+                            // Fixme
+                            // We should probably toast the exception or something?
+                            Log.e(TAG, e.message)
+                        }
+                        sleep(200L)
                     }
-                    sleep(2000L)
                 }
             } catch (e: IOException) {
                 e.printStackTrace()
