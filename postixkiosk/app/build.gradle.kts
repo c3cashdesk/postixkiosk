@@ -27,7 +27,7 @@ android {
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-                buildConfigField("String", "POSTIX_URL", postix_url)
+                buildConfigField("String", "POSTIX_URL", "\"" + postix_url + "\"")
             }
         }
         debug {
